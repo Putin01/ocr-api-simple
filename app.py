@@ -1,17 +1,32 @@
 ﻿from fastapi import FastAPI
-import uvicorn
-import os
+from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI(title="Simple OCR API")
+app = FastAPI(title="OCR API Simple")
+
+# CORS
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.get("/")
-async def root():
-    return {"message": "Simple OCR API - Running!", "status": "success"}
+def root():
+    return {
+        "message": "🚀 OCR API - DEPLOY THÀNH CÔNG!",
+        "status": "success", 
+        "version": "1.0.0"
+    }
 
 @app.get("/health")
-async def health():
-    return {"status": "healthy"}
+def health():
+    return {"status": "healthy", "timestamp": "2024-01-01"}
+
+@app.get("/ocr")
+def ocr_test():
+    return {"feature": "ocr", "ready": True}
 
 if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 8000))
-    uvicorn.run(app, host="0.0.0.0", port=port)
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)
